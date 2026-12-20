@@ -1,0 +1,25 @@
+*.iml
+.gradle/
+.idea/
+.cxx/
+.externalNativeBuild/
+build/
+*/build/
+/local.properties
+local.properties
+
+# Build output
+*.apk
+*.aab
+*.ap_
+*.dex
+/captures
+
+# Model & binary
+*.tflite
+*.bin
+app/src/main/assets/*.tflite
+
+# Log & OS
+*.log
+.DS_Store

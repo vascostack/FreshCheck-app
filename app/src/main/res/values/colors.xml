@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ============================================================
+         PALET MATERIAL 3 — LIGHT
+         ============================================================ -->
+    <color name="primary">#2E7D32</color>
+    <color name="onPrimary">#FFFFFF</color>
+    <color name="primaryContainer">#B8F0B8</color>
+    <color name="onPrimaryContainer">#0A2E0A</color>
+
+    <color name="secondary">#7CB342</color>
+    <color name="onSecondary">#FFFFFF</color>
+    <color name="secondaryContainer">#DDF2C0</color>
+    <color name="onSecondaryContainer">#1F3A0A</color>
+
+    <color name="tertiary">#26A69A</color>
+    <color name="onTertiary">#FFFFFF</color>
+    <color name="tertiaryContainer">#B8EDE7</color>
+    <color name="onTertiaryContainer">#00201C</color>
+
+    <color name="error">#EF5350</color>
+    <color name="onError">#FFFFFF</color>
+    <color name="errorContainer">#FFEBEE</color>
+    <color name="onErrorContainer">#B71C1C</color>
+
+    <color name="background">#FAFDF7</color>
+    <color name="onBackground">#1B2E1B</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="onSurface">#1B2E1B</color>
+    <color name="surfaceVariant">#EEF3EA</color>
+    <color name="onSurfaceVariant">#6B7C6B</color>
+    <color name="outline">#C8D4C4</color>
+    <color name="outlineVariant">#DCE7D8</color>
+
+    <!-- ============================================================
+         SEMANTIK — KONDISI BUAH
+         ============================================================ -->
+    <color name="segar_hijau">#2E7D32</color>
+    <color name="segar_hijau_terang">#00C853</color>
+    <color name="segar_container">#E8F5E9</color>
+    <color name="segar_on_container">#1B5E20</color>
+
+    <color name="busuk_merah">#EF5350</color>
+    <color name="busuk_merah_terang">#C62828</color>
+    <color name="busuk_container">#FFEBEE</color>
+    <color name="busuk_on_container">#B71C1C</color>
+
+    <!-- ============================================================
+         SEMANTIK — TEKS
+         ============================================================ -->
+    <color name="teks_primary">#1B2E1B</color>
+    <color name="teks_secondary">#6B7C6B</color>
+    <color name="teks_hint">#9AAB98</color>
+
+    <!-- ============================================================
+         SEMANTIK — HERO, TIP, PERINGATAN
+         ============================================================ -->
+    <color name="hero_gradient_start">#66BB6A</color>
+    <color name="hero_gradient_end">#26A69A</color>
+
+    <color name="tip_card_bg">#EEF3EA</color>
+    <color name="tip_card_icon">#2E7D32</color>
+
+    <color name="peringatan_bg">#FFF3E0</color>
+    <color name="peringatan_text">#E65100</color>
+    <color name="peringatan_icon">#FB8C00</color>
+
+    <!-- ============================================================
+         DASAR
+         ============================================================ -->
+    <color name="black">#000000</color>
+    <color name="white">#FFFFFF</color>
+
+</resources>

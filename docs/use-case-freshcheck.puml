@@ -1,0 +1,118 @@
+@startuml
+' Use Case Diagram FreshCheck
+' Sumber: app/src/main/java/com/vasco/freshcheck/
+' Tidak ada use case yang ditambahkan tanpa implementasi di Activity/Helper.
+
+skinparam shadowing false
+skinparam nodesep 30
+skinparam ranksep 40
+skinparam usecase {
+  BackgroundColor #F1F8E9
+  BorderColor #2E7D32
+  FontColor #1B2E1B
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #222222
+}
+skinparam rectangle {
+  BackgroundColor #FAFDF7
+  BorderColor #2E7D32
+}
+
+actor "Pengguna" as User
+actor "Firebase Authentication" as Firebase
+actor "Aplikasi Kamera" as Kamera
+actor "Photo Picker" as Galeri
+
+rectangle "FreshCheck" {
+  rectangle "Autentikasi & Profil" {
+    usecase "Membuka aplikasi" as UC_Buka
+    usecase "Registrasi akun" as UC_Register
+    usecase "Login" as UC_Login
+    usecase "Reset password" as UC_Reset
+    usecase "Melihat profil" as UC_Profil
+    usecase "Mengubah nama profil" as UC_EditNama
+    usecase "Logout" as UC_Logout
+  }
+
+  rectangle "Scan Buah" {
+    usecase "Melihat halaman utama" as UC_Home
+    usecase "Memindai buah lewat kamera" as UC_Kamera
+    usecase "Memilih foto dari galeri" as UC_Galeri
+    usecase "Menganalisis gambar (TFLite)" as UC_Analisis
+    usecase "Menyimpan hasil scan" as UC_Simpan
+    usecase "Melihat hasil klasifikasi" as UC_Hasil
+  }
+
+  rectangle "Riwayat" {
+    usecase "Melihat daftar riwayat" as UC_Riwayat
+    usecase "Melihat detail riwayat" as UC_Detail
+    usecase "Menghapus satu riwayat" as UC_HapusSatu
+    usecase "Menghapus semua riwayat" as UC_HapusSemua
+  }
+
+  rectangle "Statistik & Panduan" {
+    usecase "Melihat statistik" as UC_Statistik
+    usecase "Melihat panduan" as UC_Panduan
+    usecase "Berpindah menu utama" as UC_Nav
+  }
+}
+
+' --- Aktor utama ---
+User --> UC_Buka
+User --> UC_Register
+User --> UC_Login
+User --> UC_Reset
+User --> UC_Profil
+User --> UC_EditNama
+User --> UC_Logout
+User --> UC_Home
+User --> UC_Kamera
+User --> UC_Galeri
+User --> UC_Hasil
+User --> UC_Riwayat
+User --> UC_Detail
+User --> UC_HapusSatu
+User --> UC_HapusSemua
+User --> UC_Statistik
+User --> UC_Panduan
+User --> UC_Nav
+
+' --- Aktor eksternal ---
+Firebase --> UC_Register
+Firebase --> UC_Login
+Firebase --> UC_Reset
+Firebase --> UC_Logout
+Firebase --> UC_Profil
+Firebase --> UC_EditNama
+Firebase --> UC_Home
+
+Kamera --> UC_Kamera
+Galeri --> UC_Galeri
+
+' --- Include: alur wajib di dalam scan ---
+UC_Kamera ..> UC_Analisis : <<include>>
+UC_Galeri ..> UC_Analisis : <<include>>
+UC_Analisis ..> UC_Simpan : <<include>>
+UC_Analisis ..> UC_Hasil : <<include>>
+
+' --- Extend: aksi opsional dari layar terkait ---
+UC_Detail ..> UC_Riwayat : <<extend>>
+UC_HapusSatu ..> UC_Detail : <<extend>>
+UC_HapusSemua ..> UC_Riwayat : <<extend>>
+UC_EditNama ..> UC_Profil : <<extend>>
+UC_Logout ..> UC_Profil : <<extend>>
+UC_Reset ..> UC_Login : <<extend>>
+
+note bottom of UC_Analisis
+  LoadingActivity.prosesGambar()
+  -> ClassifierHelper.klasifikasi()
+end note
+
+legend bottom
+  Sumber: app/src/main/java/com/vasco/freshcheck/
+  Activity + helper/AuthManager.java
+  + helper/ClassifierHelper.java
+end legend
+@enduml

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+   Backup rules untuk FreshCheck.
+   Database lokal dan foto scan dikecualikan agar data riwayat antar akun
+   tidak ikut tercadang/dipulihkan ke akun lain melalui cloud backup.
+   Berlaku untuk perangkat API 30 ke bawah.
+-->
+<full-backup-content>
+    <exclude domain="database" path="freshcheck.db" />
+    <exclude domain="database" path="freshcheck.db-shm" />
+    <exclude domain="database" path="freshcheck.db-wal" />
+    <exclude domain="database" path="freshcheck.db-journal" />
+    <exclude domain="file" path="foto/" />
+</full-backup-content>

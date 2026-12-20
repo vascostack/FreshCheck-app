@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Halaman Loading Screen khusus FreshCheck.
+    Ditampilkan setelah pengguna memilih foto, selama proses decode,
+    inferensi TensorFlow Lite, dan penyimpanan riwayat berjalan.
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rootLoading"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/surface"
+    android:clickable="true"
+    android:focusable="true">
+
+    <!-- ============ KONTEN LOADING ============ -->
+    <LinearLayout
+        android:id="@+id/layoutLoadingContent"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingHorizontal="32dp">
+
+        <FrameLayout
+            android:layout_width="200dp"
+            android:layout_height="200dp">
+
+            <!-- Halo hijau lembut -->
+            <View
+                android:layout_width="150dp"
+                android:layout_height="150dp"
+                android:layout_gravity="center"
+                android:background="@drawable/bg_loading_halo" />
+
+            <!-- Lingkaran scanning yang bergerak mengelilingi buah -->
+            <com.google.android.material.progressindicator.CircularProgressIndicator
+                android:id="@+id/progressScan"
+                style="@style/Widget.Material3.CircularProgressIndicator"
+                android:layout_width="200dp"
+                android:layout_height="200dp"
+                android:layout_gravity="center"
+                android:indeterminate="true"
+                app:indicatorColor="@color/primary"
+                app:indicatorSize="200dp"
+                app:trackColor="@color/primaryContainer"
+                app:trackThickness="5dp" />
+
+            <!-- Ilustrasi buah -->
+            <ImageView
+                android:layout_width="110dp"
+                android:layout_height="110dp"
+                android:layout_gravity="center"
+                android:contentDescription="Ilustrasi buah"
+                android:src="@drawable/ic_buah" />
+
+        </FrameLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="36dp"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center"
+            android:text="Sedang Menganalisis Buah..."
+            android:textColor="@color/teks_primary"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:lineSpacingMultiplier="1.25"
+            android:text="Mohon tunggu, FreshCheck sedang memeriksa kesegaran buah Anda."
+            android:textColor="@color/teks_secondary"
+            android:textSize="14sp" />
+
+        <!-- Titik-titik animasi -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <View
+                android:id="@+id/dot1"
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:layout_marginHorizontal="4dp"
+                android:alpha="0.25"
+                android:background="@drawable/bg_dot" />
+
+            <View
+                android:id="@+id/dot2"
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:layout_marginHorizontal="4dp"
+                android:alpha="0.25"
+                android:background="@drawable/bg_dot" />
+
+            <View
+                android:id="@+id/dot3"
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:layout_marginHorizontal="4dp"
+                android:alpha="0.25"
+                android:background="@drawable/bg_dot" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- ============ KONTEN ERROR ============ -->
+    <LinearLayout
+        android:id="@+id/layoutError"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingHorizontal="32dp"
+        android:visibility="gone">
+
+        <ImageView
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:contentDescription="Ikon peringatan"
+            android:src="@drawable/ic_warning"
+            app:tint="@color/error" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center"
+            android:text="Analisis Gagal"
+            android:textColor="@color/teks_primary"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvPesanError"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:lineSpacingMultiplier="1.2"
+            android:textColor="@color/teks_secondary"
+            android:textSize="14sp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnKembali"
+            style="@style/Widget.FreshCheck.Button.Primary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="26dp"
+            android:text="Kembali" />
+
+    </LinearLayout>
+
+</FrameLayout>

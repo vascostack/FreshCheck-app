@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "252728324700",
+    "project_id": "freshcheck-5dbb9",
+    "storage_bucket": "freshcheck-5dbb9.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:252728324700:android:41bfc1c4055ddf922aac99",
+        "android_client_info": {
+          "package_name": "com.vasco.freshcheck"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD92-4lxc95IcHr0CAX-mXXeLlPhKX4gxk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

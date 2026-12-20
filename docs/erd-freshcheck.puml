@@ -1,0 +1,78 @@
+@startuml
+' ERD FreshCheck — SQLite freshcheck.db versi 2
+' Sumber: database/DatabaseHelper.java (onCreate, onUpgrade, isiDataAwal)
+' Hanya 4 tabel yang benar-benar dibuat. Tidak ada tabel user.
+
+title ERD FreshCheck — SQLite freshcheck.db (versi 2)
+hide circle
+skinparam linetype ortho
+skinparam shadowing false
+skinparam entity {
+  BackgroundColor #FFFDE7
+  BorderColor #222222
+  FontColor #1B2E1B
+}
+
+entity "buah" as buah {
+  * id_buah : INTEGER <<PK>>
+  --
+  * nama_buah : TEXT
+}
+
+entity "kondisi" as kondisi {
+  * id_kondisi : INTEGER <<PK>>
+  --
+  * nama_kondisi : TEXT
+}
+
+entity "info_buah" as info_buah {
+  * id_info : INTEGER <<PK>>
+  --
+  * id_buah : INTEGER <<FK>>
+  * id_kondisi : INTEGER <<FK>>
+  * label_model : TEXT <<UNIQUE>>
+  saran : TEXT
+}
+
+entity "riwayat_scan" as riwayat_scan {
+  * id_scan : INTEGER <<PK>>
+  --
+  id_pengguna : TEXT <<FK-logis>>
+  * id_info : INTEGER <<FK>>
+  path_foto : TEXT
+  akurasi : REAL
+  sumber : TEXT
+  tanggal_scan : TEXT
+}
+
+' Kardinalitas crow's foot:
+' buah 1 -- 0..* info_buah
+' kondisi 1 -- 0..* info_buah
+' info_buah 1 -- 0..* riwayat_scan
+buah ||--o{ info_buah : "id_buah"
+kondisi ||--o{ info_buah : "id_kondisi"
+info_buah ||--o{ riwayat_scan : "id_info"
+
+note right of riwayat_scan
+  **id_pengguna** = Firebase UID
+  dari AuthManager.uid().
+  Tidak ada tabel user dan
+  tidak ada FK database.
+end note
+
+note bottom of riwayat_scan
+  id_scan AUTOINCREMENT
+  INDEX idx_riwayat_pengguna (id_pengguna)
+end note
+
+legend right
+  Sumber: database/DatabaseHelper.java
+  - onCreate()
+  - onUpgrade() v1 -> v2
+  - isiDataAwal()
+
+  Crow's foot:
+  ||  = tepat satu
+  o{  = nol atau banyak
+end legend
+@enduml

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+        Mode gelap hanya menimpa warna system bar.
+        Seluruh warna peran M3 & tipografi tetap diwarisi dari
+        Base.Theme.FreshCheck di values/themes.xml, sedangkan nilai
+        warnanya otomatis diambil dari values-night/colors.xml.
+    -->
+    <style name="Theme.FreshCheck" parent="Base.Theme.FreshCheck">
+
+        <item name="android:statusBarColor">@color/background</item>
+        <item name="android:navigationBarColor">@color/background</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">false</item>
+
+    </style>
+
+</resources>

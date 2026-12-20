@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Layar hasil klasifikasi.
+    Root memakai id @+id/main karena HasilActivity memasang
+    WindowInsets listener pada view ini.
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- ============ FOTO ============ -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="300dp"
+            app:cardBackgroundColor="@color/surfaceVariant"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="2dp">
+
+            <ImageView
+                android:id="@+id/imgFoto"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_image_rounded_24"
+                android:clipToOutline="true"
+                android:contentDescription="Foto buah yang dianalisis"
+                android:scaleType="centerCrop" />
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- ============ PROGRESS ============ -->
+        <ProgressBar
+            android:id="@+id/progress"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="16dp"
+            android:indeterminate="true"
+            android:indeterminateTint="@color/primary"
+            android:visibility="gone" />
+
+        <!-- ============ HASIL ============ -->
+        <TextView
+            android:id="@+id/tvBuah"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:gravity="center"
+            android:text="Apel"
+            android:textAppearance="@style/TextAppearance.FreshCheck.Headline" />
+
+        <TextView
+            android:id="@+id/tvKondisi"
+            style="@style/Widget.FreshCheck.Badge.Segar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="8dp"
+            android:text="Segar" />
+
+        <!-- ============ RING AKURASI ============ -->
+        <FrameLayout
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="16dp">
+
+            <com.google.android.material.progressindicator.CircularProgressIndicator
+                android:id="@+id/progressAkurasi"
+                style="@style/Widget.Material3.CircularProgressIndicator"
+                android:layout_width="120dp"
+                android:layout_height="120dp"
+                android:layout_gravity="center"
+                android:indeterminate="false"
+                android:max="100"
+                android:progress="87"
+                app:indicatorColor="@color/segar_hijau"
+                app:indicatorSize="120dp"
+                app:trackColor="@color/surfaceVariant"
+                app:trackThickness="8dp" />
+
+            <TextView
+                android:id="@+id/tvAkurasi"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:paddingHorizontal="18dp"
+                android:text="87%"
+                android:textColor="@color/teks_primary"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                app:autoSizeMaxTextSize="20sp"
+                app:autoSizeMinTextSize="11sp"
+                app:autoSizeTextType="uniform" />
+
+        </FrameLayout>
+
+        <!-- ============ PERINGATAN ============ -->
+        <TextView
+            android:id="@+id/tvPeringatan"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_peringatan"
+            android:drawableStart="@drawable/ic_warning"
+            android:drawablePadding="8dp"
+            android:drawableTint="@color/peringatan_icon"
+            android:padding="12dp"
+            android:text="Hasil kurang yakin. Coba foto ulang dengan cahaya lebih terang &amp; latar polos."
+            android:textColor="@color/peringatan_text"
+            android:textSize="13sp"
+            android:visibility="gone" />
+
+        <!-- ============ SARAN ============ -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.FreshCheck.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Saran"
+                    android:textAppearance="@style/TextAppearance.FreshCheck.Title"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/tvSaran"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Simpan di tempat sejuk dan kering agar buah tetap segar lebih lama."
+                    android:textAppearance="@style/TextAppearance.FreshCheck.Body" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- ============ AKSI ============ -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnScanLagi"
+            style="@style/Widget.FreshCheck.Button.Primary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Scan Lagi" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnLihatRiwayat"
+            style="@style/Widget.FreshCheck.Button.Outlined"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="8dp"
+            android:text="Lihat Riwayat" />
+
+    </LinearLayout>
+
+</ScrollView>
